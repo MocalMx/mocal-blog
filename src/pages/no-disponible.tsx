@@ -2,6 +2,7 @@ import * as React from "react"
 import type { HeadFC, PageProps } from "gatsby"
 
 import { Layout } from "../components/layout/Layout"
+import { Seo } from "../components/seo"
 
 const NotAvailablePage: React.FC<PageProps> = () => {
   return (
@@ -39,7 +40,14 @@ const NotAvailablePage: React.FC<PageProps> = () => {
 
 export default NotAvailablePage
 
-export const Head: HeadFC = () => (
-  <title>Not available in your region — Mocal</title>
+export const Head: HeadFC = ({ location }) => (
+  <Seo
+    siteUrl="https://blog.mocal.com.mx"
+    siteName="Blog de Mocal"
+    title="Not available in your region — Mocal"
+    description="Mocal is only available in Mexico."
+    pathname={location.pathname}
+    noindex
+  />
 )
 

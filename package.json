@@ -14,6 +14,7 @@
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "typecheck": "tsc --noEmit",
+    "test:seo": "node --test tests/social-preview.test.cjs",
     "codegen": "graphql-codegen --config codegen.ts"
   },
   "dependencies": {

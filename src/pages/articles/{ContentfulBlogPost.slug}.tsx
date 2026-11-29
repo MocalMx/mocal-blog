@@ -1,6 +1,6 @@
 import * as React from "react"
 import { graphql, Link, type HeadFC, type PageProps } from "gatsby"
-import { GatsbyImage, getImage, getSrc, type IGatsbyImageData } from "gatsby-plugin-image"
+import { GatsbyImage, getImage, type IGatsbyImageData } from "gatsby-plugin-image"
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer"
 import { BLOCKS, INLINES, MARKS, type Document } from "@contentful/rich-text-types"
 import { CalendarDays, ChevronRight, Share2 } from "lucide-react"
@@ -17,6 +17,7 @@ import {
   type MainRecommendedSpace,
 } from "../../api/mainRecommendedSpaces"
 import { FeaturedSpaces } from "../../components/spaces/FeaturedSpaces"
+import { getSocialPreviewImage } from "../../utils/socialPreview"
 
 type Props = PageProps<ContentfulBlogPostPageQuery>
 
@@ -406,10 +407,7 @@ export const Head: HeadFC<ContentfulBlogPostPageQuery> = ({ data, location }) =>
   const title = post?.title ? `${post.title} — ${siteName}` : siteName
   const description = post?.abstract ?? "Blog de Mocal"
   const keywords = (post?.seoKeywords?.filter((k): k is string => Boolean(k)) ?? null) as string[] | null
-  const image = getSrc(post?.coverImage?.gatsbyImage ?? null)
-  const ogImageData = getImage(post?.coverImage?.gatsbyImage ?? null)
-  const imageWidth = ogImageData?.width ?? 1200
-  const imageHeight = ogImageData?.height ?? 630
+  const image = getSocialPreviewImage(post?.coverImage?.url)
 
   return (
     <Seo
@@ -419,8 +417,10 @@ export const Head: HeadFC<ContentfulBlogPostPageQuery> = ({ data, location }) =>
       description={description}
       pathname={location.pathname}
       image={image}
-      imageWidth={imageWidth}
-      imageHeight={imageHeight}
+      imageAlt={post?.coverImage?.description || post?.coverImage?.title || post?.title}
+      publishedTime={post?.publishedTime}
+      modifiedTime={post?.modifiedTime}
+      section={post?.categories?.title}
       keywords={keywords}
       type="article"
     />
