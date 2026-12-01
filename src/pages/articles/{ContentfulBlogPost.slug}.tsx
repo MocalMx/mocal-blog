@@ -303,7 +303,7 @@ export default function ContentfulBlogPostPage({ data, location }: Props) {
                     href={withMocalOriginUtm("https://mocal.com.mx/search")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-md bg-cta px-4 text-sm font-medium text-white transition-colors hover:bg-cta/90"
+                    className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-md bg-cta px-4 text-sm font-medium text-cta-foreground transition-colors hover:bg-cta/90"
                   >
                     Reservar ahora
                   </a>
@@ -343,7 +343,7 @@ export default function ContentfulBlogPostPage({ data, location }: Props) {
                       buttonLabel="Suscribirme"
                       formClassName="space-y-3"
                       inputClassName="h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-sm text-brand placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
-                      buttonClassName="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-80"
+                      buttonClassName="inline-flex h-10 w-full items-center justify-center rounded-md bg-cta px-4 text-sm font-medium text-cta-foreground hover:bg-cta/90 disabled:cursor-not-allowed disabled:opacity-80"
                       errorClassName="mt-3 text-xs text-red-600"
                     />
                   </div>

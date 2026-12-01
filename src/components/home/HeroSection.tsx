@@ -37,7 +37,7 @@ export function HeroSection({
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
               href={primaryCta.href}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-8 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-cta px-8 text-sm font-medium text-cta-foreground transition-colors hover:bg-cta/90"
             >
               {primaryCta.icon}
               {primaryCta.label}

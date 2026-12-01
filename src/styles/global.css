@@ -12,26 +12,27 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 
   /* Page */
-  --color-background: #f8f3e8; /* cream */
+  --color-background: #fbf7f1; /* warm canvas */
   --color-foreground: #173f38; /* forest */
 
   /* Brand (forest green): headings, body text, dark surfaces */
   --color-brand: #173f38;
   --color-brand-subtle: hsl(163 18% 92%);
 
-  /* Primary UI (teal): buttons, links, focus rings */
+  /* Primary UI (teal): selection, links, focus rings */
   --color-primary: #236c67;
   --color-primary-subtle: hsl(173 31% 95%);
 
-  /* Call to action (orange): reserved for conversion CTAs.
-     `cta` is the AA-compliant shade for white text. */
-  --color-cta: #c2552a;
+  /* Call to action (coral): every action button (MOC-164).
+     Logo coral with deep forest text for WCAG AA contrast. */
+  --color-cta: #ec8150;
+  --color-cta-foreground: #10302a;
   --color-brand-accent: #ec8150;
 
   /* Secondary (peach): highlights and soft blocks */
   --color-highlight: hsl(25 68% 95%);
   --color-highlight-strong: #f1d0ba;
-  --color-highlight-foreground: #c2552a;
+  --color-highlight-foreground: #9a4320;
 
   /* Warm neutrals tuned to the cream canvas (replace Tailwind's cool gray) */
   --color-gray-50: hsl(41 45% 96%);

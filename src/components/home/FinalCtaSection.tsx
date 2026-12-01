@@ -22,7 +22,7 @@ export function FinalCtaSection({
             href={withMocalOriginUtm(cta.href)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-md bg-cta px-8 text-sm font-medium text-white transition-colors hover:bg-cta/90"
+            className="inline-flex h-12 items-center gap-2 rounded-md bg-cta px-8 text-sm font-medium text-cta-foreground transition-colors hover:bg-cta/90"
           >
             {cta.label}
           </a>

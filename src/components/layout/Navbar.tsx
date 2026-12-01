@@ -34,7 +34,7 @@ export function Navbar() {
             href={withMocalOriginUtm("https://mocal.com.mx/search")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center rounded-md bg-cta px-4 text-sm font-medium text-white transition-colors hover:bg-cta/90"
+            className="inline-flex h-9 items-center rounded-md bg-cta px-4 text-sm font-medium text-cta-foreground transition-colors hover:bg-cta/90"
           >
             Explorar espacios
           </a>
@@ -79,7 +79,7 @@ export function Navbar() {
               href={withMocalOriginUtm("https://mocal.com.mx/search")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 w-fit items-center rounded-md bg-cta px-4 text-sm font-medium text-white"
+              className="inline-flex h-9 w-fit items-center rounded-md bg-cta px-4 text-sm font-medium text-cta-foreground"
             >
               Explorar espacios
             </a>
