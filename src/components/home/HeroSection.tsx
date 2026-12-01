@@ -23,13 +23,14 @@ export function HeroSection({
   },
 }: HeroSectionProps) {
   return (
-    <section className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-brand">
+    <section className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-black">
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat blur-[2px] scale-105 opacity-40"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat blur-[2px] scale-105"
         style={{ backgroundImage: `url('${backgroundImageUrl}')` }}
         aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-brand/80" aria-hidden="true" />
+      {/* Neutral scrim (MOC-164): keeps the photo's real colors instead of tinting it green */}
+      <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
       <div className="relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-3xl text-center">
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{title}</h1>
@@ -37,7 +38,7 @@ export function HeroSection({
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
               href={primaryCta.href}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-8 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-cta px-8 text-sm font-medium text-cta-foreground transition-colors hover:bg-cta/90"
             >
               {primaryCta.icon}
               {primaryCta.label}
