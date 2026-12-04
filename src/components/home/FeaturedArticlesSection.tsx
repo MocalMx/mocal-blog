@@ -5,19 +5,20 @@ import { GatsbyImage, type IGatsbyImageData } from "gatsby-plugin-image"
 import { withMocalOriginUtm } from "../../utils/links"
 
 export type FeaturedArticle = {
-  title: string
-  excerpt: string
-  category: string
-  readTime: string
-  slug: string
-  coverImage?: IGatsbyImageData
-}
+  title: string;
+  excerpt: string;
+  category: string;
+  readTime: string;
+  slug: string;
+  coverImage?: IGatsbyImageData;
+  updatedAt: string;
+};
 
 interface FeaturedArticlesSectionProps {
-  id?: string
-  articles: FeaturedArticle[]
-  title?: string
-  subtitle?: string
+  id?: string;
+  articles: FeaturedArticle[];
+  title?: string;
+  subtitle?: string;
 }
 
 export function FeaturedArticlesSection({
@@ -54,12 +55,16 @@ export function FeaturedArticlesSection({
                   <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
                     {article.category}
                   </span>
-                  <span className="text-xs text-gray-400">{article.readTime}</span>
+                  <span className="text-xs text-gray-400">
+                    {article.readTime}
+                  </span>
                 </div>
                 <h3 className="mt-3 font-semibold leading-snug text-brand transition-colors group-hover:text-primary">
                   {article.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-500">{article.excerpt}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-500">
+                  {article.excerpt}
+                </p>
                 <Link
                   to={withMocalOriginUtm(`/articles/${article.slug}`)}
                   className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary"
@@ -70,8 +75,15 @@ export function FeaturedArticlesSection({
             </article>
           ))}
         </div>
+        <div className="mt-8 flex justify-center">
+          <Link
+            to="/articles/"
+            className="inline-flex items-center gap-1 text-sm font-medium text-brand-blue"
+          >
+            Ver todos los artículos <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
     </section>
-  )
+  );
 }
-

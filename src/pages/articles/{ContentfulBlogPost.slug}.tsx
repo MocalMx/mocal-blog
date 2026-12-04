@@ -21,6 +21,15 @@ import { getSocialPreviewImage } from "../../utils/socialPreview"
 
 type Props = PageProps<ContentfulBlogPostPageQuery>
 
+function estimateReadTimeFromRawRichText(raw: string | null | undefined): string {
+  if (!raw) return ""
+  const text = raw.replace(/\s+/g, " ").trim()
+  if (!text) return ""
+  const words = Math.max(1, Math.round(text.length / 5))
+  const minutes = Math.max(1, Math.round(words / 200))
+  return `${minutes} min`
+}
+
 function safeJsonParse<T>(value: string | null | undefined): T | null {
   if (!value) return null
   try {
@@ -144,11 +153,14 @@ export default function ContentfulBlogPostPage({ data, location }: Props) {
   }, [handleRequestLocation])
 
   const coverImage = getImage(post.coverImage?.gatsbyImage ?? null)
+  const coverImageSrc = getSrc(post.coverImage?.gatsbyImage ?? null)
   const avatarImage = getImage(post.author?.avatar?.gatsbyImage ?? null)
 
   const categoryTitle = post.categories?.title ?? "Blog"
+  const createdAtTs = Number(post.createdAt ?? "0")
+  const readTime = estimateReadTimeFromRawRichText(post.content?.raw)
   const authorName = [post.author?.firstName, post.author?.lastName].filter(Boolean).join(" ")
-  const publishedAt = post.createdAt ?? ""
+  const publishedAt = post.updatedAt ?? ""
 
   const shareUrl = getShareUrl(location.pathname, (location as Location | undefined)?.origin)
 
@@ -232,6 +244,30 @@ export default function ContentfulBlogPostPage({ data, location }: Props) {
                 <h1 className="mt-4 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
                   {post.title}
                 </h1>
+                <span className="hidden" data-typesense-field="slug">
+                  {post.slug}
+                </span>
+                <span className="hidden" data-typesense-field="category">
+                  {categoryTitle}
+                </span>
+                <span className="hidden" data-typesense-field="categories">
+                  {categoryTitle}
+                </span>
+                <span className="hidden" data-typesense-field="cover_image">
+                  {coverImageSrc ?? ""}
+                </span>
+                <span className="hidden" data-typesense-field="excerpt">
+                  {post.abstract ?? ""}
+                </span>
+                <span className="hidden" data-typesense-field="read_time">
+                  {readTime}
+                </span>
+                <span className="hidden" data-typesense-field="created_at_ts">
+                  {Number.isFinite(createdAtTs) ? createdAtTs : 0}
+                </span>
+                <span className="hidden" data-typesense-field="page_priority_score">
+                  10
+                </span>
 
                 <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
