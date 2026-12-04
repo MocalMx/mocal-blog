@@ -26,7 +26,10 @@ export const ContentfulAuthorFragment = graphql`
 
 export const ContentfulCoverImageFragment = graphql`
   fragment ContentfulCoverImageFragment on ContentfulAsset {
-    gatsbyImage(width: 1600, height: 900, quality: 100, cropFocus: CENTER)
+    url
+    description
+    title
+    gatsbyImage(width: 1200, height: 630, cropFocus: CENTER)
   }
 `
 
@@ -37,8 +40,9 @@ export const ContentfulBlogPostFragment = graphql`
     seoKeywords
     title
     abstract
-    createdAt(formatString: "X")
-    updatedAt(fromNow: true, locale: "es")
+    createdAt(formatString: "DD MMM YYYY", locale: "es")
+    publishedTime: createdAt
+    modifiedTime: updatedAt
     categories {
       ...ContentfulCategoryFragment
     }
