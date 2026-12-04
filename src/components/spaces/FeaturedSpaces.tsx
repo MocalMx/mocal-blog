@@ -1,7 +1,7 @@
 import * as React from "react";
 import { MapPin } from "lucide-react";
 
-import type { MainRecommendedSpace } from "../../api/mainRecommendedSpaces";
+import type { MainRecommendedSpace } from "../../services/mainRecommendedSpaces";
 import { withMocalOriginUtm } from "../../utils/links";
 import { SpaceAmenitiesBadges } from "./SpaceAmenitiesBadges";
 

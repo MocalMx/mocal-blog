@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import toast from "react-hot-toast"
 
-import { subscribeToNewsletter } from "../../api/newsletter"
+import { subscribeToNewsletter } from "../../services/newsletter"
 import { newsletterSchema } from "../../utils/schemas/newsletter"
 
 type NewsletterFormValues = {

@@ -1,6 +1,6 @@
 import * as React from "react"
 import { graphql, Link, type HeadFC, type PageProps } from "gatsby"
-import { GatsbyImage, getImage, type IGatsbyImageData } from "gatsby-plugin-image"
+import { GatsbyImage, getImage, getSrc, type IGatsbyImageData } from "gatsby-plugin-image"
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer"
 import { BLOCKS, INLINES, MARKS, type Document } from "@contentful/rich-text-types"
 import { CalendarDays, ChevronRight, Share2 } from "lucide-react"
@@ -15,7 +15,7 @@ import { NewsletterSubscribeForm } from "../../components/newsletter/NewsletterS
 import {
   fetchMainRecommendedSpaces,
   type MainRecommendedSpace,
-} from "../../api/mainRecommendedSpaces"
+} from "../../services/mainRecommendedSpaces"
 import { FeaturedSpaces } from "../../components/spaces/FeaturedSpaces"
 import { getSocialPreviewImage } from "../../utils/socialPreview"
 
@@ -157,10 +157,11 @@ export default function ContentfulBlogPostPage({ data, location }: Props) {
   const avatarImage = getImage(post.author?.avatar?.gatsbyImage ?? null)
 
   const categoryTitle = post.categories?.title ?? "Blog"
-  const createdAtTs = Number(post.createdAt ?? "0")
+  // createdAt is formatted for display ("DD MMM YYYY"); the Typesense timestamp uses the raw ISO date.
+  const createdAtTs = Math.floor(Date.parse(post.publishedTime ?? "") / 1000)
   const readTime = estimateReadTimeFromRawRichText(post.content?.raw)
   const authorName = [post.author?.firstName, post.author?.lastName].filter(Boolean).join(" ")
-  const publishedAt = post.updatedAt ?? ""
+  const publishedAt = post.createdAt ?? ""
 
   const shareUrl = getShareUrl(location.pathname, (location as Location | undefined)?.origin)
 
