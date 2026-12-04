@@ -7,7 +7,7 @@ import { ArrowDown, ArrowRight } from "lucide-react"
 import {
   fetchMainRecommendedSpaces,
   type MainRecommendedSpace,
-} from "../api/mainRecommendedSpaces"
+} from "../services/mainRecommendedSpaces"
 import { Layout } from "../components/layout/Layout"
 import { NewsletterSection } from "../components/home"
 import { FeaturedSpaces } from "../components/spaces/FeaturedSpaces"

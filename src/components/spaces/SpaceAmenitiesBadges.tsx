@@ -1,7 +1,7 @@
 import * as React from "react"
 import { useQuery } from "@tanstack/react-query"
 
-import { fetchAmenitiesForSpaces, type SpaceAmenity } from "../../api/spacesAmenities"
+import { fetchAmenitiesForSpaces, type SpaceAmenity } from "../../services/spacesAmenities"
 import { AmenityIcon } from "../shared/AmenityIcon"
 
 interface SpaceAmenitiesBadgesProps {
