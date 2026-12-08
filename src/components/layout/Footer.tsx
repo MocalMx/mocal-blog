@@ -56,7 +56,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-brand">Síguenos</h3>
             <div className="mt-3 flex gap-4">
               <a
-                href="https://www.linkedin.com/company/keysely/"
+                href="https://www.linkedin.com/company/mocalmx"
                 className="text-gray-400 transition-colors hover:text-brand"
                 aria-label="LinkedIn"
                 target="_blank"
@@ -67,7 +67,7 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="https://www.facebook.com/profile.php?id=61582403333597"
+                href="https://www.facebook.com/profile.php?id=61596677782039"
                 className="text-gray-400 transition-colors hover:text-brand"
                 aria-label="Facebook"
                 target="_blank"
@@ -75,6 +75,17 @@ export function Footer() {
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/mocal_mx/"
+                className="text-gray-400 transition-colors hover:text-brand"
+                aria-label="Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fillRule="evenodd" clipRule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z" />
                 </svg>
               </a>
             </div>
