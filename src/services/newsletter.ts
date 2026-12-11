@@ -3,7 +3,8 @@ import { getSupabaseClient } from "../lib/supabase"
 /**
  * Subscribe an email to the Brevo newsletter list.
  *
- * - Uses list 12 for all blog newsletter flows.
+ * - Uses the `newsletter` list key for all blog newsletter flows; the backend resolves it to the
+ *   Brevo list id of the environment (MOC-236), so no list id lives in this repo.
  * - Calls the Supabase Edge Function `create-brevo-contact`.
  */
 export async function subscribeToNewsletter(email: string) {
@@ -15,7 +16,7 @@ export async function subscribeToNewsletter(email: string) {
   const supabase = getSupabaseClient()
   const payload = {
     email: trimmedEmail,
-    list_id: 12,
+    list: "newsletter",
   }
 
   const { data, error } = await supabase.functions.invoke("create-brevo-contact", {
