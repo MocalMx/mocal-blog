@@ -30,5 +30,4 @@ The blog is open in every country, so search engines can crawl it from any locat
 - Article pages publish `BlogPosting` structured data (`src/utils/structuredData.ts`).
 
 ## Deployment
-
 Hosting is configured for Vercel through `vercel.json` (Gatsby build, `public/` output). **No pipeline deploys this repo to Vercel yet:** there are no GitHub Actions workflows or scripts that create Vercel deployments, and none may be added unless explicitly requested.
