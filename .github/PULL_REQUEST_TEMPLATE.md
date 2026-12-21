@@ -26,7 +26,7 @@
 
 **Surfaces affected (check all that apply):**
 
-- [ ] Geo-restriction (`middleware.ts`, `/no-disponible/`, social preview bot bypass)
+- [ ] Search indexing (`static/robots.txt`, sitemap, structured data)
 - [ ] Contentful sourcing / Gatsby build (`gatsby-config.ts`, page queries)
 - [ ] Articles and OpenGraph / SEO metadata
 - [ ] Newsletter form / Supabase
@@ -46,7 +46,7 @@
 2.
 3.
 
-**Edge cases tested (non-MX visitor, social preview bot user agent, missing geo header, 404, mobile viewport):**
+**Edge cases tested (visitor outside Mexico, social preview bot user agent, 404, mobile viewport):**
 
 -
 -

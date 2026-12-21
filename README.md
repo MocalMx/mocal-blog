@@ -22,21 +22,12 @@ npm run develop        # http://localhost:8000
 
 Environment variables are documented in [`docs/environment-variables.md`](./docs/environment-variables.md).
 
-## Geo-restriction
+## Search indexing
 
-The blog is restricted to Mexico. `middleware.ts` (Vercel Routing Middleware) runs before the static cache:
+The blog is open in every country, so search engines can crawl it from any location.
 
-- Visitors from `MX`, requests without the `x-vercel-ip-country` header (local development), social preview bots (`SOCIAL_PREVIEW_BOTS`), and Gatsby static assets pass through.
-- Every other visitor receives `/no-disponible/` (`src/pages/no-disponible.tsx`) with HTTP 200 and the original URL preserved.
-
-Once the site is hosted on Vercel, verify with `curl` from a non-MX location:
-
-```bash
-curl -s -A "WhatsApp/2.23" https://blog.mocal.com.mx/ | grep -i 'og:title'
-curl -s -A "facebookexternalhit/1.1" https://blog.mocal.com.mx/ | grep -i 'og:title'
-curl -s https://blog.mocal.com.mx/ | grep -i 'no-disponible'
-```
+- `static/robots.txt` points to the sitemap that `gatsby-plugin-sitemap` writes to `/sitemap-index.xml`.
+- Article pages publish `BlogPosting` structured data (`src/utils/structuredData.ts`).
 
 ## Deployment
-
-Hosting is configured for Vercel through `vercel.json` (Gatsby build, `public/` output) and `middleware.ts`. **No pipeline deploys this repo to Vercel yet:** there are no GitHub Actions workflows or scripts that create Vercel deployments, and none may be added unless explicitly requested.
+Hosting is configured for Vercel through `vercel.json` (Gatsby build, `public/` output). **No pipeline deploys this repo to Vercel yet:** there are no GitHub Actions workflows or scripts that create Vercel deployments, and none may be added unless explicitly requested.

@@ -18,6 +18,7 @@ import {
 } from "../../services/mainRecommendedSpaces"
 import { FeaturedSpaces } from "../../components/spaces/FeaturedSpaces"
 import { getSocialPreviewImage } from "../../utils/socialPreview"
+import { getArticleSchema } from "../../utils/structuredData"
 
 type Props = PageProps<ContentfulBlogPostPageQuery>
 
@@ -446,8 +447,22 @@ export const Head: HeadFC<ContentfulBlogPostPageQuery> = ({ data, location }) =>
   const keywords = (post?.seoKeywords?.filter((k): k is string => Boolean(k)) ?? null) as string[] | null
   const image = getSocialPreviewImage(post?.coverImage?.url)
 
+  const jsonLd = post?.title
+    ? getArticleSchema({
+        siteUrl,
+        pathname: location.pathname,
+        title: post.title,
+        description,
+        image,
+        publishedTime: post.publishedTime,
+        modifiedTime: post.modifiedTime,
+        authorName: [post.author?.firstName, post.author?.lastName].filter(Boolean).join(" "),
+      })
+    : undefined
+
   return (
     <Seo
+      jsonLd={jsonLd}
       siteUrl={siteUrl}
       siteName={siteName}
       title={title}

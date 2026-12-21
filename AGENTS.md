@@ -17,13 +17,12 @@ Whenever a rule is added, changed, or removed:
 
 ## Project
 
-Mocal editorial blog (`blog.mocal.com.mx`): Gatsby 5 + TypeScript static site that sources articles from Contentful, uses Supabase for the newsletter form, and is restricted to Mexico (`MX`) by a geo-restriction middleware that lets social preview bots through. Hosting config lives in `vercel.json` and `middleware.ts`. No pipeline deploys from this repo yet.
+Mocal editorial blog (`blog.mocal.com.mx`): Gatsby 5 + TypeScript static site that sources articles from Contentful, and uses Supabase for the newsletter form. It is open in every country (MOC-290). Hosting config lives in `vercel.json`. No pipeline deploys from this repo yet.
 
 - **Node.js:** current LTS compatible with Gatsby 5 (the repo has no `.nvmrc` yet).
 - **Package manager:** `npm` (`package-lock.json`).
 - **Build:** `npm run build` (`gatsby build`, output in `public/`). Type check: `npm run typecheck`.
-- **Geo-restriction contract:** `middleware.ts` allows `MX` visitors, social preview bots (`SOCIAL_PREVIEW_BOTS`), requests without `x-vercel-ip-country`, and Gatsby static assets; every other visitor gets `/no-disponible/` (`src/pages/no-disponible.tsx`) with HTTP 200. Keep this behavior and the bot list consistent when editing it.
-- **SEO contract:** article OpenGraph tags must stay readable by social preview bots. Do not regress `src/pages/articles/` metadata.
+- **SEO contract:** pages must stay crawlable from any country, and article OpenGraph tags and structured data must stay readable. Do not regress `src/pages/articles/` metadata.
 
 ## Git Branching Workflow (Mandatory)
 
@@ -59,7 +58,7 @@ Details: `.cursor/rules/pull-request-template.mdc`.
 
 ## Deployment (Mandatory)
 
-**No pipeline deploys to Vercel yet.** Do not add GitHub Actions workflows, scripts, or any automation that creates Vercel deployments (for example calls to the Vercel REST API from CI, `vercel deploy`, or a `ci-vercel-deploy` script). `vercel.json` and `middleware.ts` stay as hosting configuration only. Add a deploy pipeline only when the user asks for it in the current conversation.
+**No pipeline deploys to Vercel yet.** Do not add GitHub Actions workflows, scripts, or any automation that creates Vercel deployments (for example calls to the Vercel REST API from CI, `vercel deploy`, or a `ci-vercel-deploy` script). `vercel.json` stays as hosting configuration only. Add a deploy pipeline only when the user asks for it in the current conversation.
 
 Details: `.cursor/rules/no-vercel-deploy-pipeline.mdc`.
 

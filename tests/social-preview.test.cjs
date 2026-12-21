@@ -25,7 +25,7 @@ function loadSource(relativePath) {
 
 const { Seo } = loadSource("src/components/seo/Seo.tsx")
 const { getSocialPreviewImage } = loadSource("src/utils/socialPreview.ts")
-const middleware = loadSource("middleware.ts").default
+const { getArticleSchema } = loadSource("src/utils/structuredData.ts")
 const baseProps = {
   siteUrl: "https://blog.mocal.com.mx",
   siteName: "Blog de Mocal",
@@ -90,31 +90,28 @@ test("article metadata includes raw timestamps, section and accessible cover tex
   assert.equal(website["article:section"], undefined)
 })
 
-test("all social crawlers bypass non-MX geo restriction on home, articles and images", () => {
-  for (const bot of ["WhatsApp/2.23.20.76 A", "facebookexternalhit", "facebot", "Twitterbot", "LinkedInBot", "Slackbot-LinkExpanding", "TelegramBot", "Discordbot", "Pinterestbot", "OpenGraph"]) {
-    for (const pathname of ["/", "/articles/guia/", "/og-image.jpg"]) {
-      const response = middleware(new Request(`${baseProps.siteUrl}${pathname}`, {
-        headers: { "user-agent": bot, "x-vercel-ip-country": "US" },
-      }))
-      assert.equal(response.headers.get("x-middleware-next"), "1", `${bot} ${pathname}`)
-      assert.equal(response.headers.get("x-middleware-rewrite"), null)
-    }
-  }
+test("no middleware restricts the blog by country and robots.txt points to the sitemap", () => {
+  assert.equal(fs.existsSync(path.resolve(__dirname, "../middleware.ts")), false)
+  const robots = fs.readFileSync(path.resolve(__dirname, "../static/robots.txt"), "utf8")
+  assert.ok(robots.includes(`Sitemap: ${baseProps.siteUrl}/sitemap-index.xml`))
 })
 
-test("human geo restriction, missing country and public error pages keep their behavior", () => {
-  for (const country of ["MX", ""]) {
-    assert.equal(middleware(new Request(baseProps.siteUrl, {
-      headers: { "x-vercel-ip-country": country },
-    })).headers.get("x-middleware-next"), "1")
-  }
-  const headers = { "user-agent": "Mozilla/5.0", "x-vercel-ip-country": "US" }
-  assert.equal(middleware(new Request(baseProps.siteUrl, { headers }))
-    .headers.get("x-middleware-rewrite"), `${baseProps.siteUrl}/no-disponible/`)
-  for (const pathname of ["/og-image.jpg", "/404/", "/no-disponible/"]) {
-    assert.equal(middleware(new Request(`${baseProps.siteUrl}${pathname}`, { headers }))
-      .headers.get("x-middleware-next"), "1")
-  }
+test("articles publish BlogPosting data that cannot break out of its script tag", () => {
+  const schema = getArticleSchema({
+    siteUrl: baseProps.siteUrl,
+    pathname: baseProps.pathname,
+    title: "Guía </script>",
+    description: baseProps.description,
+    publishedTime: "2026-11-26T12:00:00.000Z",
+    authorName: "",
+  })
+  assert.equal(schema["@type"], "BlogPosting")
+  assert.equal(schema.url, `${baseProps.siteUrl}${baseProps.pathname}`)
+  assert.deepEqual(schema.image, [`${baseProps.siteUrl}/og-image.jpg`])
+  assert.equal(schema.author.name, "Mocal")
+  assert.equal(schema.dateModified, undefined)
+  const html = renderToStaticMarkup(React.createElement(Seo, { ...baseProps, jsonLd: schema }))
+  assert.equal(html.match(/<\/script>/g).length, 1)
 })
 
 test("branded fallback is a progressive 1200 by 630 JPEG below 300 KB", async () => {
