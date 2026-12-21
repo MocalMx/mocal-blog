@@ -17,6 +17,8 @@ type SeoProps = {
   noindex?: boolean
   imageWidth?: number
   imageHeight?: number
+  /** Schema.org object for this page. */
+  jsonLd?: object
 }
 
 function toAbsoluteUrl(siteUrl: string, maybeRelativeUrl: string) {
@@ -44,6 +46,7 @@ export function Seo({
   noindex,
   imageWidth = 1200,
   imageHeight = 630,
+  jsonLd,
 }: SeoProps) {
   const canonical = toAbsoluteUrl(siteUrl, pathname)
   const ogImage = toAbsoluteUrl(siteUrl, image?.trim() || "/og-image.jpg")
@@ -85,6 +88,12 @@ export function Seo({
       <meta name="twitter:image:alt" content={ogImageAlt} />
 
       {noindex ? <meta name="robots" content="noindex, nofollow" /> : null}
+
+      {jsonLd ? (
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+        </script>
+      ) : null}
     </>
   )
 }
