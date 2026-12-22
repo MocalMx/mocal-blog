@@ -2301,6 +2301,7 @@ export type Database = {
           timezone: string
         }[]
       }
+      get_my_marketing_consent: { Args: never; Returns: Json }
       get_my_pending_reviews: {
         Args: never
         Returns: {
@@ -2516,6 +2517,10 @@ export type Database = {
       referral_rewards_webhook_send: {
         Args: { _payload: Json }
         Returns: undefined
+      }
+      set_marketing_consent: {
+        Args: { p_granted: boolean; p_source: string; p_text_version: string }
+        Returns: Json
       }
       slugify: { Args: { text_input: string }; Returns: string }
       sync_all_spaces_availability: { Args: never; Returns: undefined }

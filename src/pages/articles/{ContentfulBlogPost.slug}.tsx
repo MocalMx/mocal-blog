@@ -383,6 +383,8 @@ export default function ContentfulBlogPostPage({ data, location }: Props) {
                       inputClassName="h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-sm text-brand placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
                       buttonClassName="inline-flex h-10 w-full items-center justify-center rounded-md bg-cta px-4 text-sm font-medium text-cta-foreground hover:bg-cta/90 disabled:cursor-not-allowed disabled:opacity-80"
                       errorClassName="mt-3 text-xs text-red-600"
+                      successClassName="mt-3 text-xs text-gray-600"
+                      noteClassName="mt-3 text-xs text-gray-500"
                     />
                   </div>
                 </div>
