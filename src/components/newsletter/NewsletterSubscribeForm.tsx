@@ -4,7 +4,8 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import toast from "react-hot-toast"
 
-import { subscribeToNewsletter } from "../../services/newsletter"
+import { NEWSLETTER_UNSUBSCRIBED_NOTICE, subscribeToNewsletter } from "../../services/newsletter"
+import { withMocalOriginUtm } from "../../utils/links"
 import { newsletterSchema } from "../../utils/schemas/newsletter"
 
 type NewsletterFormValues = {
@@ -22,6 +23,7 @@ export interface NewsletterSubscribeFormProps {
   toastSuccessMessage?: string
   errorClassName?: string
   successClassName?: string
+  noteClassName?: string
   onSuccess?: () => void
 }
 
@@ -36,6 +38,7 @@ export function NewsletterSubscribeForm({
   toastSuccessMessage = "Te has suscrito con éxito.",
   errorClassName,
   successClassName,
+  noteClassName,
   onSuccess,
 }: NewsletterSubscribeFormProps) {
   const mutation = useMutation({
@@ -83,6 +86,25 @@ export function NewsletterSubscribeForm({
           {isPending ? "Enviando..." : buttonLabel}
         </button>
       </form>
+
+      <p className={noteClassName ?? "mt-3 text-xs text-white/80"}>
+        Al suscribirte aceptas recibir novedades, consejos y promociones de Mocal por correo. Consulta el{" "}
+        <a
+          href={withMocalOriginUtm("https://mocal.com.mx/legal/privacy")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2"
+        >
+          Aviso de Privacidad
+        </a>
+        .
+      </p>
+
+      {mutation.data?.unsubscribed ? (
+        <p className={successClassName ?? "mt-3 text-sm text-white/90"} role="status">
+          {NEWSLETTER_UNSUBSCRIBED_NOTICE}
+        </p>
+      ) : null}
 
       {errors.email?.message ? (
         <p className={errorClassName ?? "mt-3 text-sm text-red-200"}>{errors.email.message}</p>
